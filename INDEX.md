@@ -1,14 +1,14 @@
 # INDEX — Start Here
 > This is the entry point. If you're a fresh AI session, a different AI tool, or a human developer picking this up with zero prior context, read this file first.
-> **⚠️ RELIABILITY NOTE:** these files live in a sandboxed environment that can reset between sessions (this has happened once already). Keep real, durable copies downloaded and/or pushed to a real GitHub repo — do not treat this sandbox as guaranteed permanent storage.
+> **⚠️ RELIABILITY NOTE (updated):** the sandboxed environment this file may be running in can reset without warning (this has now happened twice). **The GitHub repo is the primary source of truth: https://github.com/DCspare/Claude-Web-Traning** — any sandbox copy is a working copy only. If the sandbox resets, re-clone from GitHub rather than reconstructing from memory or waiting for a re-upload. Push real changes back to the repo regularly so it stays current, not just a snapshot of one past moment.
 
 ## File Tree
 ```
-memory/
+memory/                                          (mirrors github.com/DCspare/Claude-Web-Traning)
 ├── INDEX.md                                    # Start here — entry point & file map
-├── RULES_MANIFEST.md                           # All standing rules, 15 sections
-├── project_knowledge_base.md                   # Full research narrative, 31 Training Sets
-├── resources_reference_library.md              # Tool/site/repo lookup, 18 sections
+├── RULES_MANIFEST.md                           # All standing rules, 17 sections
+├── project_knowledge_base.md                   # Full research narrative, 38 Training Sets
+├── resources_reference_library.md              # Tool/site/repo lookup, 25 sections
 ├── ROADMAP_AND_PENDING_WORK.md                 # Deferred work + trigger conditions
 ├── LESSONS_LEARNED_AND_COMMON_ERRORS.md        # Known gotchas + real project postmortems
 ├── templates/
@@ -19,6 +19,7 @@ memory/
 │   ├── design_template.md                      # DESIGN.md — tokens, type, components
 │   ├── memory_template.md                      # Per-project running memory
 │   ├── error_log_template.md                   # Per-project error log
+│   ├── env.example                             # Starter environment variable names (no secrets)
 │   ├── client_proposal_contract_template.md    # Proposal + terms combined
 │   ├── welcome_packet_template.md              # Sent within 24hrs of signing
 │   ├── invoice_template.md                     # Itemized by deliverable type
@@ -28,16 +29,27 @@ memory/
 │   ├── privacy_policy_template.md              # GDPR+CCPA+DPDP skeleton
 │   ├── terms_of_service_template.md            # 12-part ToS skeleton
 │   └── cookie_policy_template.md               # Consent Mode v2-ready
-└── snippets/
-    ├── README.md                               # What's built vs. still pending
-    ├── eslintrc.design-tokens.cjs               # Flags hardcoded hex/rgb in JS/TS/JSX
-    ├── stylelint.config.js                     # Requires tokens over hardcoded CSS values
-    ├── github-actions/
-    │   └── ci.yml                              # Starter CI: lint/test/build + Cloudflare/Vercel deploy
-    └── storybook/
-        ├── main.js                             # Storybook config — Docs/A11y/Viewport/Interactions
-        ├── preview.js                          # Global decorators, real tokens wired in
-        └── Button.stories.example.jsx          # Example: the mandatory 8-state component pattern
+├── snippets/
+│   ├── README.md                               # What's built vs. still pending
+│   ├── eslintrc.design-tokens.cjs               # Flags hardcoded hex/rgb in JS/TS/JSX
+│   ├── stylelint.config.js                     # Requires tokens over hardcoded CSS values
+│   ├── github-actions/
+│   │   └── ci.yml                              # Starter CI: lint/test/build + Cloudflare/Vercel deploy
+│   └── storybook/
+│       ├── main.js                             # Storybook config — Docs/A11y/Viewport/Interactions
+│       ├── preview.js                          # Global decorators, real tokens wired in
+│       └── Button.stories.example.jsx          # Example: the mandatory 8-state component pattern
+├── worked_example/                              # A fully filled-in FICTIONAL project (Ember Studio booking site)
+│   ├── README.md
+│   ├── prd.md
+│   ├── architecture.md
+│   ├── rules.md
+│   ├── design.md
+│   ├── phases.md
+│   ├── memory.md
+│   └── errors_log.md
+└── reference_pdf/
+    └── Client_Document_Pack.pdf                # The brand-identity test PDF from the design-system proof-of-concept turn
 ```
 
 
@@ -54,6 +66,7 @@ A working knowledge base for Hacky's design/development practice — built from 
 | **`templates/`** (folder) | Blank starter files for every project document | At the start of any new project — copy these in, don't start from a blank file |
 | **`snippets/`** (folder) | Stack-agnostic boilerplate: ESLint/Stylelint config, GitHub Actions CI starter, Storybook scaffold | Copy into any real project's setup — see `snippets/README.md` for what's built vs. still pending |
 | **`worked_example/`** (folder) | A fully filled-in FICTIONAL project (a booking site) showing every template used together correctly | Read when you want to see the system actually applied, not just described — see its README |
+| **`reference_pdf/`** (folder) | A real rendered output (Client_Document_Pack.pdf) proving the design-system rules actually produce a coherent visual identity, not just text | Reference when deciding on a real brand identity — this was a proof-of-concept test, not yet finalized (see Hacky's own feedback in project_knowledge_base.md) |
 | **`resources_reference_library.md`** | Every tool/site/library/repo we've vetted | When you need "what tool do I use for X" |
 | **`project_knowledge_base.md`** | The full reasoning/research/sources behind every rule, in narrative form | Only when you want the "why" — largest file, not required reading day-to-day |
 
