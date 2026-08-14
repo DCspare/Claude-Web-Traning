@@ -214,6 +214,7 @@
 - When establishing an AI coding session's style, point it at one real, actual "gold standard" file already in the project written in exactly the desired style, rather than only writing style rules — pattern-matching from a real example is more reliable than following written instructions alone.
 - The six project files plus templates are a menu, not a mandatory checklist — a small project needs `prd.md` + `rules.md` + a data-types file at most; don't fill in every template for the sake of it.
 - Check `agenticskills.io` and existing installed skills before writing animation/3D/design code from scratch.
+- Before building any novel-seeming feature from scratch, search for existing open-source prior art first and report what's found — not to block building it (a genuine improvement on existing work is still worth building), but to make "is this actually novel" a deliberate, stated choice rather than something discovered publicly after the fact.
 - A tool/prompt library generating "AI-slop"-prone output still needs its output checked against Section 5 before shipping.
 - Every pre-launch project gets checked against: Security → Accessibility → Performance → Responsiveness → Design system compliance → Legal/compliance docs → Testing/CI — this is the actual "production complete" definition.
 
